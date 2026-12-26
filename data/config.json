@@ -1,0 +1,128 @@
+{
+  "ai": {
+    "provider": "openai",
+    "model": "Qwen4-35B-A3B-oQ4e-mtp",
+    "base_url": "http://100.87.11.77:12456/v1",
+    "api_key_env": "QWEN_GATE_KEY",
+    "temperature": 0.3,
+    "max_tokens": 16384,
+    "languages": [
+      "en",
+      "ko"
+    ],
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 2
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "tech-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "money-smell": {
+        "threshold": 4.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "sources": {
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 15,
+      "min_score": 100,
+      "profile": "tech-news"
+    },
+    "rss": [
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "동아경제 RSS",
+        "url": "https://rss.donga.com/economy.xml",
+        "enabled": true,
+        "category": "economy",
+        "profile": "money-smell"
+      },
+      {
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "enabled": true,
+        "category": "products",
+        "profile": "money-smell"
+      }
+    ],
+    "github": [
+      {
+        "type": "trending",
+        "enabled": true,
+        "profile": "tech-news"
+      }
+    ],
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 50,
+          "profile": "tech-news"
+        },
+        {
+          "subreddit": "smallbusiness",
+          "enabled": false,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 20,
+          "profile": "money-smell"
+        },
+        {
+          "subreddit": "Entrepreneur",
+          "enabled": false,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 20,
+          "profile": "money-smell"
+        }
+      ],
+      "fetch_comments": 3
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "소상공인 AI",
+      "language": "ko",
+      "country": "KR",
+      "max_results": 30,
+      "category": "news",
+      "profile": "money-smell"
+    },
+    "twitter": {
+      "enabled": false
+    },
+    "openbb": {
+      "enabled": false
+    },
+    "telegram": {
+      "enabled": false
+    },
+    "gdelt": {
+      "enabled": false
+    }
+  },
+  "digest": {
+    "max_items": 10
+  }
+}

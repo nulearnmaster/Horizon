@@ -1,0 +1,35 @@
+{
+  "id": "money-smell",
+  "name": "3sig Money Smell",
+  "display_names": {
+    "ko": "3sig 돈냄새",
+    "en": "3sig Money Smell",
+    "zh": "3sig 钱味"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "weekly_task",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "evidence",
+        "type": "section",
+        "tools": [
+          "web_search"
+        ]
+      },
+      {
+        "id": "plan",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}

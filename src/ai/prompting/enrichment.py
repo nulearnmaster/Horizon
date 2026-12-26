@@ -18,7 +18,9 @@ GROUNDING_RULES = f"""- Treat the source item as the primary account of what hap
 
 
 def artifact_language_suffix(language: str) -> str:
-    if language.lower() == "zh":
+    if language.lower() == "ko":
+        target = "Korean (language tag `ko`), written in Hangul only — never mix in Chinese characters or Hanja"
+    elif language.lower() == "zh":
         target = "Simplified Chinese (language tag `zh`)"
     elif language.lower() == "ru":
         target = "Russian (language tag `ru`)"
